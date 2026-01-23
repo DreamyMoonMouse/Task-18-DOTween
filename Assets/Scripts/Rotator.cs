@@ -1,16 +1,16 @@
 using UnityEngine;
 using DG.Tweening;
 
-public class Rotator : MonoBehaviour
+public class Rotator : BaseTweenObject
 {
-    private void Start()
+    [SerializeField] private Vector3 rotationPerLoop = new Vector3(0, 360f, 0);
+
+    protected override void CreateTween()
     {
-        Vector3 rotation = new Vector3(0, 360, 0);
-        float duration = 3f;
-        
-        transform.DOLocalRotate(rotation, duration, RotateMode.FastBeyond360)
+        transform
+            .DOLocalRotate(rotationPerLoop, duration, RotateMode.FastBeyond360)
+            .SetRelative()
             .SetEase(Ease.Linear)
             .SetLoops(-1, LoopType.Restart);
     }
 }
-

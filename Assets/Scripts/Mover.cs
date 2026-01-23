@@ -1,16 +1,14 @@
 using UnityEngine;
 using DG.Tweening;
 
-public class Mover : MonoBehaviour
+public class Mover : BaseTweenObject
 {
-    private void Start()
+    [SerializeField] private float moveX = 3f;
+
+    protected override void CreateTween()
     {
-        float moveX = 3f;
-        float duration = 2f;
-        
-       transform.DOLocalMoveX(moveX, duration)
-            .SetEase(Ease.InOutSine)
-            .SetLoops(-1, LoopType.Yoyo);
+        transform.DOLocalMoveX(moveX, duration)
+            .SetEase(ease)
+            .SetLoops(loops, loopType);
     }
 }
-

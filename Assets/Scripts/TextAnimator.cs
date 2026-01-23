@@ -1,41 +1,44 @@
 using UnityEngine;
+using UnityEngine.UI;
 using DG.Tweening;
-using TMPro;
 
 public class TextAnimator : MonoBehaviour
 {
-    private TextMeshProUGUI textUI; 
+    [SerializeField] private Text uiText;
+    [SerializeField] private string firstWord = "Котики";
+    [SerializeField] private string secondWord = "спят";
+    [SerializeField] private string thirdWord = "потом";
+    [SerializeField] private string lastWord = "кодят!";
+    [SerializeField] private float interval = 0.5f;
+    [SerializeField] private float typeDuration = 0.5f;
+    [SerializeField] private float fadeDuration = 0.3f;
+    [SerializeField] private float colorDuration = 0.5f;
 
     private void Start()
     {
-        textUI = GetComponent<TextMeshProUGUI>();
-        
-        float fadeDuration = 0.3f;
-        float colorDuration = 0.5f;
-        float interval = 0.5f;
-        float typeDuration = 0.5f;
-        
-        string firstWord = "Котики";
-        string secondWord = "спят";
-        string thirdWord = "потом";
-        string lastWord = "кодят!";
-        
-        Sequence seq = DOTween.Sequence();
-        seq.AppendCallback(() => textUI.text = firstWord);
-        seq.AppendInterval(interval);
-        seq.AppendCallback(() => textUI.text = "");
-        seq.Append(DOTween.To(() => 0, x => {
-            int charCount = Mathf.RoundToInt(x);
-            textUI.text = secondWord.Substring(0, charCount);
-        }, secondWord.Length, typeDuration));
-        seq.AppendInterval(interval);
-        seq.AppendCallback(() => textUI.text = thirdWord);
-        seq.AppendInterval(interval);
-        seq.Append(textUI.DOFade(0, fadeDuration));
-        seq.AppendCallback(() => textUI.text = lastWord);
-        seq.Append(textUI.DOFade(1, fadeDuration));
-        seq.Append(textUI.DOColor(Color.yellow, colorDuration));
-        seq.Append(textUI.DOColor(Color.white, colorDuration));
-        seq.SetLoops(-1, LoopType.Restart);
+        if (uiText == null)
+            uiText = GetComponent<Text>();
+
+        Sequence sequence = DOTween.Sequence();
+        sequence.AppendCallback(() => uiText.text = firstWord);
+        sequence.AppendInterval(interval);
+        sequence.AppendCallback(() => uiText.text = "");
+        sequence.Append(
+            DOTween.To(
+                () => 0,
+                i => uiText.text = secondWord.Substring(0, i),
+                secondWord.Length,
+                typeDuration
+            )
+        );
+        sequence.AppendInterval(interval);
+        sequence.AppendCallback(() => uiText.text = thirdWord);
+        sequence.AppendInterval(interval);
+        sequence.Append(uiText.DOFade(0f, fadeDuration));
+        sequence.AppendCallback(() => uiText.text = lastWord);
+        sequence.Append(uiText.DOFade(1f, fadeDuration));
+        sequence.Append(uiText.DOColor(Color.yellow, colorDuration));
+        sequence.Append(uiText.DOColor(Color.white, colorDuration));
+        sequence.SetLoops(-1, LoopType.Restart);
     }
 }

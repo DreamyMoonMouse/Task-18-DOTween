@@ -1,14 +1,17 @@
 using UnityEngine;
 using DG.Tweening;
 
-public class Scaler : MonoBehaviour
+public class Scaler : BaseTweenObject
 {
-    private void Start()
+    [SerializeField] private float minScale = 0.8f;
+    [SerializeField] private float maxScale = 1.5f;
+
+    protected override void CreateTween()
     {
-        float scale = 1.5f;
-        float duration = 1.5f;
-        
-        transform.DOScale(scale, duration)
+        transform.localScale = Vector3.one * maxScale;
+
+        transform
+            .DOScale(Vector3.one * minScale, duration)
             .SetEase(Ease.InOutQuad)
             .SetLoops(-1, LoopType.Yoyo);
     }
