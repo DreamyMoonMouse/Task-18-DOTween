@@ -2,43 +2,44 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 
+[RequireComponent(typeof(Text))]
 public class TextAnimator : MonoBehaviour
 {
-    [SerializeField] private Text uiText;
-    [SerializeField] private string firstWord = "Котики";
-    [SerializeField] private string secondWord = "спят";
-    [SerializeField] private string thirdWord = "потом";
-    [SerializeField] private string lastWord = "кодят!";
-    [SerializeField] private float interval = 0.5f;
-    [SerializeField] private float typeDuration = 0.5f;
-    [SerializeField] private float fadeDuration = 0.3f;
-    [SerializeField] private float colorDuration = 0.5f;
+    [SerializeField] private Text _uiText;
+    [SerializeField] private string _firstWord = "Котики";
+    [SerializeField] private string _secondWord = "спят"; 
+    [SerializeField] private string _thirdWord = "потом";
+    [SerializeField] private string _lastWord = "кодят!";
+    [SerializeField] private float _interval = 0.5f;
+    [SerializeField] private float _typeDuration = 0.5f;
+    [SerializeField] private float _fadeDuration = 0.3f;
+    [SerializeField] private float _colorDuration = 0.5f;
 
     private void Start()
     {
-        if (uiText == null)
-            uiText = GetComponent<Text>();
+        if (_uiText == null)
+            _uiText = GetComponent<Text>();
 
         Sequence sequence = DOTween.Sequence();
-        sequence.AppendCallback(() => uiText.text = firstWord);
-        sequence.AppendInterval(interval);
-        sequence.AppendCallback(() => uiText.text = "");
+        sequence.AppendCallback(() => _uiText.text = _firstWord);
+        sequence.AppendInterval(_interval);
+        sequence.AppendCallback(() => _uiText.text = "");
         sequence.Append(
             DOTween.To(
                 () => 0,
-                i => uiText.text = secondWord.Substring(0, i),
-                secondWord.Length,
-                typeDuration
+                i => _uiText.text = _secondWord.Substring(0, i),
+                _secondWord.Length,
+                _typeDuration
             )
         );
-        sequence.AppendInterval(interval);
-        sequence.AppendCallback(() => uiText.text = thirdWord);
-        sequence.AppendInterval(interval);
-        sequence.Append(uiText.DOFade(0f, fadeDuration));
-        sequence.AppendCallback(() => uiText.text = lastWord);
-        sequence.Append(uiText.DOFade(1f, fadeDuration));
-        sequence.Append(uiText.DOColor(Color.yellow, colorDuration));
-        sequence.Append(uiText.DOColor(Color.white, colorDuration));
+        sequence.AppendInterval(_interval);
+        sequence.AppendCallback(() => _uiText.text = _thirdWord);
+        sequence.AppendInterval(_interval);
+        sequence.Append(_uiText.DOFade(0f, _fadeDuration));
+        sequence.AppendCallback(() => _uiText.text = _lastWord);
+        sequence.Append(_uiText.DOFade(1f, _fadeDuration));
+        sequence.Append(_uiText.DOColor(Color.yellow, _colorDuration));
+        sequence.Append(_uiText.DOColor(Color.white, _colorDuration));
         sequence.SetLoops(-1, LoopType.Restart);
     }
 }

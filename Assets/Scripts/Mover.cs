@@ -3,12 +3,12 @@ using DG.Tweening;
 
 public class Mover : BaseTweenObject
 {
-    [SerializeField] private float moveX = 3f;
+    [SerializeField] private float _targetLocalX = 3f;
 
     protected override void CreateTween()
     {
-        transform.DOLocalMoveX(moveX, duration)
-            .SetEase(ease)
-            .SetLoops(loops, loopType);
+        transform.DOLocalMoveX(_targetLocalX, _duration)
+            .SetEase(_ease)
+            .SetLoops(_loops, _loopType);
     }
 }

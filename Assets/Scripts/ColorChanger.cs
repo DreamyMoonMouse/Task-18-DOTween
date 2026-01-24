@@ -1,25 +1,26 @@
 using UnityEngine;
 using DG.Tweening;
 
+[RequireComponent(typeof(Renderer))]
 public class ColorChanger : BaseTweenObject
 {
-    [SerializeField] private Color startColor = Color.white;
-    [SerializeField] private Color targetColor = Color.red;
+    [SerializeField] private Color _startColor = Color.white;
+    [SerializeField] private Color _targetColor = Color.red;
 
-    private Renderer meshRenderer;
+    private Renderer _renderer;
 
     protected override void Start()
     {
-        meshRenderer = GetComponent<Renderer>();
-        meshRenderer.material.color = startColor;
+        _renderer = GetComponent<Renderer>();
+        _renderer.material.color = _startColor;
         base.Start();
     }
 
     protected override void CreateTween()
     {
-        meshRenderer.material
-            .DOColor(targetColor, duration)
-            .SetEase(ease)
-            .SetLoops(loops, loopType);
+        _renderer.material
+            .DOColor(_targetColor, _duration)
+            .SetEase(_ease)
+            .SetLoops(_loops, _loopType);
     }
 }
